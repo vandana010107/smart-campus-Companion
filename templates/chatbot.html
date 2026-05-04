@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Assistant</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+.chat-container{
+width:100%;
+max-width:500px;
+height:600px;
+background:white;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+display:flex;
+flex-direction:column;
+overflow:hidden;
+margin:auto;
+}
+
+.header{
+background:#3b82f6;
+color:white;
+padding:15px;
+text-align:center;
+font-weight:bold;
+}
+
+.chat-box{
+flex:1;
+padding:15px;
+overflow-y:auto;
+}
+
+.message{
+margin:10px 0;
+padding:10px;
+border-radius:10px;
+max-width:75%;
+}
+
+.user{
+background:#3b82f6;
+color:white;
+margin-left:auto;
+}
+
+.bot{
+background:#e5e7eb;
+}
+
+.input-area{
+display:flex;
+padding:10px;
+border-top:1px solid #ddd;
+}
+
+input{
+flex:1;
+padding:10px;
+border:none;
+outline:none;
+}
+
+button{
+background:#3b82f6;
+color:white;
+border:none;
+padding:10px;
+margin-left:5px;
+border-radius:8px;
+cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- ✅ SIDEBAR -->
+<div class="sidebar">
+
+<h2 class="logo">Smart Campus</h2>
+
+<ul>
+
+<li>
+<a href="{{ url_for('student_dashboard') }}">
+<i class="fa fa-home"></i> Dashboard
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('campus_map') }}">
+<i class="fa fa-map"></i> Campus Map
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('student_notes') }}">
+<i class="fa fa-book"></i> Notes Hub
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('student_events') }}">
+<i class="fa fa-calendar"></i> Events
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('sos_page') }}">
+<i class="fa fa-triangle-exclamation"></i> Emergency SOS
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('profile') }}">
+<i class="fa fa-user"></i> Profile
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('notifications') }}">
+<i class="fa fa-bell"></i> Notifications
+</a>
+</li>
+
+<li class="active">
+<a href="{{ url_for('ai_chatbot') }}">
+<i class="fa fa-robot"></i> AI Assistant
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('logout') }}">
+<i class="fa fa-right-from-bracket"></i> Logout
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<!-- ✅ MAIN CONTENT -->
+<div class="main">
+
+<div class="topbar">
+<h2>AI Campus Assistant 🤖</h2>
+
+</div>
+
+<!-- ✅ CHATBOT -->
+<div style="display:flex; justify-content:center; margin-top:20px;">
+
+<div class="chat-container">
+
+<div class="header">
+AI Campus Assistant 🤖
+</div>
+
+<div class="chat-box" id="chatBox"></div>
+
+<div class="input-area">
+<input type="text" id="msg" placeholder="Ask something...">
+
+<button onclick="sendMessage()">
+<i class="fa fa-paper-plane"></i>
+</button>
+
+<button onclick="startVoice()">
+<i class="fa fa-microphone"></i>
+</button>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+function addMessage(text, className){
+let div = document.createElement("div");
+div.className = "message " + className;
+div.innerText = text;
+document.getElementById("chatBox").appendChild(div);
+div.scrollIntoView();
+}
+
+function sendMessage(){
+let msg = document.getElementById("msg").value;
+if(!msg) return;
+
+addMessage(msg, "user");
+document.getElementById("msg").value = "";
+
+fetch("/ask_ai", {
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body: JSON.stringify({message: msg})
+})
+.then(res => res.json())
+.then(data => {
+addMessage(data.reply, "bot");
+speak(data.reply);
+})
+.catch(err => {
+addMessage("Error connecting to AI", "bot");
+});
+}
+
+// 🎤 VOICE INPUT
+function startVoice(){
+let recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+recognition.lang = "en-IN";
+
+recognition.start();
+
+recognition.onresult = function(event){
+let text = event.results[0][0].transcript;
+document.getElementById("msg").value = text;
+sendMessage();
+};
+}
+
+// 🔊 VOICE OUTPUT
+function speak(text){
+let speech = new SpeechSynthesisUtterance(text);
+speech.lang = "en-IN";
+window.speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>

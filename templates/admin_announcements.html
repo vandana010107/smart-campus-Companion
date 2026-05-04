@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Manage Announcements</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<h2 class="logo">Admin Panel</h2>
+
+<ul class="menu">
+
+<li>
+<a href="{{ url_for('admin_dashboard') }}">
+<i class="fa fa-chart-line"></i> Dashboard
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('manage_events') }}">
+<i class="fa fa-calendar"></i> Manage Events
+</a>
+</li>
+
+<li class="active">
+<a href="{{ url_for('manage_announcements') }}">
+<i class="fa fa-bullhorn"></i> Announcements
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('add_note') }}">
+<i class="fa fa-upload"></i> Upload Notes
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('view_sos') }}">
+<i class="fa fa-triangle-exclamation"></i> SOS Alerts
+</a>
+</li>
+
+</ul>
+
+<!-- LOGOUT BUTTON AT BOTTOM -->
+
+<div class="sidebar-bottom">
+
+<a href="{{ url_for('logout') }}" class="logout-btn">
+<i class="fa fa-sign-out-alt"></i> Logout
+</a>
+
+</div>
+
+</div>
+
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- HEADER -->
+<div class="topbar">
+
+<div>
+<h2>Manage Announcements</h2>
+<p>Post and manage important announcements</p>
+</div>
+
+{% if not show_form %}
+<a href="{{ url_for('add_announcement') }}" class="btn red">
++ New Announcement
+</a>
+{% else %}
+<a href="{{ url_for('manage_announcements') }}" class="btn red">
+Cancel
+</a>
+{% endif %}
+
+</div>
+
+
+{% if show_form %}
+
+<!-- ANNOUNCEMENT FORM -->
+
+<div class="announcement-form">
+
+<h3>Post New Announcement</h3>
+
+<form method="POST">
+
+<label>Announcement Title *</label>
+<input type="text" name="title" required>
+
+<label>Content *</label>
+<textarea name="message" rows="5" required></textarea>
+
+<label>Priority Level *</label>
+
+<select name="priority">
+
+<option value="High">High Priority</option>
+<option value="Medium">Medium Priority</option>
+<option value="Low">Low Priority</option>
+
+</select>
+
+<button type="submit" class="btn red">
++ Post Announcement
+</button>
+
+</form>
+
+</div>
+
+{% endif %}
+
+
+<!-- ANNOUNCEMENT CARDS -->
+
+{% for a in announcements %}
+
+<div class="announcement-card {{ a.priority }}">
+
+<div class="announcement-icon">
+
+{% if a.priority == "High" %}
+❗
+{% elif a.priority == "Medium" %}
+📢
+{% else %}
+ℹ
+{% endif %}
+
+</div>
+
+
+<div class="announcement-content">
+
+<h3>{{ a.title }}</h3>
+
+<p>{{ a.message }}</p>
+
+<small>Posted on {{ a.date }}</small>
+
+</div>
+
+
+<div class="announcement-actions">
+
+<span class="priority {{ a.priority }}">
+{{ a.priority }} Priority
+</span>
+
+<a href="{{ url_for('delete_announcement', announcement_id=a.id) }}"
+class="delete-btn"
+onclick="return confirm('Delete this announcement?')">
+🗑
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>

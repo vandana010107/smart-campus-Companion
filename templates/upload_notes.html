@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Upload Notes</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2 class="logo">Admin Panel</h2>
+
+<ul class="menu">
+
+<li>
+<a href="{{ url_for('admin_dashboard') }}">
+<i class="fa fa-chart-line"></i> Dashboard
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('manage_events') }}">
+<i class="fa fa-calendar"></i> Manage Events
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('manage_announcements') }}">
+<i class="fa fa-bullhorn"></i> Announcements
+</a>
+</li>
+
+<li class="active">
+<a href="{{ url_for('add_note') }}">
+<i class="fa fa-upload"></i> Upload Notes
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('view_sos') }}">
+<i class="fa fa-triangle-exclamation"></i> SOS Alerts
+</a>
+</li>
+
+</ul>
+
+<!-- LOGOUT BUTTON AT BOTTOM -->
+
+<div class="sidebar-bottom">
+
+<a href="{{ url_for('logout') }}" class="logout-btn">
+<i class="fa fa-sign-out-alt"></i> Logout
+</a>
+
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="topbar">
+<h2>Manage Study Notes</h2>
+</div>
+
+<!-- Upload Form -->
+
+<div class="upload-box">
+
+<h3>⬆ Upload New Note</h3>
+
+<form method="POST" enctype="multipart/form-data">
+
+<div class="form-row">
+
+<div class="input-group">
+
+<label>Department *</label>
+
+<select name="department" required>
+<option value="">Select department</option>
+<option>Computer Science</option>
+<option>Mathematics</option>
+<option>Physics</option>
+<option>Mechanical</option>
+<option>Electronics</option>
+</select>
+
+</div>
+
+<div class="input-group">
+
+<label>Subject *</label> <input type="text" name="subject" placeholder="e.g., Data Structures" required>
+
+</div>
+
+</div>
+
+<div class="input-group">
+
+<label>Select File *</label> <input type="file" name="file" required>
+
+</div>
+
+<button class="upload-btn">
+⬆ Upload Note
+</button>
+
+</form>
+
+</div>
+
+<!-- Uploaded Notes -->
+
+<h3 class="notes-title">Uploaded Notes ({{ notes|length }})</h3>
+
+<div class="notes-list">
+
+{% for note in notes %}
+
+<div class="note-card">
+
+<div class="file-icon">
+📄
+</div>
+
+<div class="note-info">
+
+<h4>{{ note.title }}</h4>
+
+<p>
+{{ note.department }} • {{ note.subject }}
+</p>
+
+<a href="/{{ note.file_link }}" target="_blank">
+View File
+</a>
+
+</div>
+
+<div class="note-actions">
+
+<a href="{{ url_for('delete_note', note_id=note.id) }}" class="delete-btn">
+🗑
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

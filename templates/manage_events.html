@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Events</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<h2 class="logo">Admin Panel</h2>
+
+<ul class="menu">
+
+<li>
+<a href="{{ url_for('admin_dashboard') }}">
+<i class="fa fa-chart-line"></i> Dashboard
+</a>
+</li>
+
+<li class="active">
+<a href="{{ url_for('manage_events') }}">
+<i class="fa fa-calendar"></i> Manage Events
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('manage_announcements') }}">
+<i class="fa fa-bullhorn"></i> Announcements
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('add_note') }}">
+<i class="fa fa-upload"></i> Upload Notes
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('view_sos') }}">
+<i class="fa fa-triangle-exclamation"></i> SOS Alerts
+</a>
+</li>
+
+</ul>
+
+<!-- LOGOUT BUTTON -->
+<div class="sidebar-bottom">
+
+<a href="{{ url_for('logout') }}" class="logout-btn">
+<i class="fa fa-sign-out-alt"></i> Logout
+</a>
+
+</div>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="topbar">
+
+<h2>Manage Events</h2>
+
+<a href="{{ url_for('add_event') }}" class="btn">
++ Add Event
+</a>
+
+</div>
+
+<!-- Search -->
+<form method="GET" class="search-bar">
+<input type="text" name="search" placeholder="Search events..." />
+</form>
+
+<!-- Event Cards -->
+<div class="event-list">
+
+{% for event in events %}
+
+<div class="event-card">
+
+<span class="badge">{{ event.category }}</span>
+
+<h3>{{ event.title }}</h3>
+
+<p>{{ event.description }}</p>
+
+<div class="event-info">
+
+<div>
+<strong>Date:</strong><br>
+{{ event.date }}
+</div>
+
+<div>
+<strong>Time:</strong><br>
+{{ event.time }}
+</div>
+
+<div>
+<strong>Venue:</strong><br>
+{{ event.venue }}
+</div>
+
+</div>
+
+<div class="actions">
+
+
+
+<a href="{{ url_for('delete_event', event_id=event.id) }}"
+class="delete-btn"
+onclick="return confirm('Delete this event?')">
+🗑 Delete
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

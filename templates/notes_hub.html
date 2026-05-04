@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Notes Hub</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<h2 class="logo">Smart Campus</h2>
+
+<ul>
+
+<li>
+<a href="{{ url_for('student_dashboard') }}">
+<i class="fa fa-home"></i> Dashboard
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('campus_map') }}">
+<i class="fa fa-map"></i> Campus Map
+</a>
+</li>
+
+<li class="active">
+<a href="{{ url_for('student_notes') }}">
+<i class="fa fa-book"></i> Notes Hub
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('student_events') }}">
+<i class="fa fa-calendar"></i> Events
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('sos_page') }}">
+<i class="fa fa-triangle-exclamation"></i> Emergency SOS
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('profile') }}">
+<i class="fa fa-user"></i> Profile
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('notifications') }}">
+<i class="fa fa-bell"></i> Notifications
+</a>
+</li>
+<li>
+<a href="{{ url_for('ai_chatbot') }}">
+<i class="fa fa-robot"></i> AI Assistant
+</a>
+</li>
+<li>
+<a href="{{ url_for('logout') }}">
+<i class="fa fa-right-from-bracket"></i> Logout
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<h1>Academic Resources - Notes Hub</h1>
+<p>Access study materials and download notes</p>
+
+<!-- Filter -->
+
+<form method="GET">
+
+<div class="filter-box">
+
+<label>Filter by Department</label>
+
+<select name="department" onchange="this.form.submit()">
+
+<option value="">All Departments</option>
+
+<option>Computer Science</option>
+<option>Mathematics</option>
+<option>Physics</option>
+<option>Mechanical</option>
+<option>Electronics</option>
+
+</select>
+
+</div>
+
+</form>
+
+<!-- Notes List -->
+
+<div class="notes-container">
+
+{% for note in notes %}
+
+<div class="note-card">
+
+<div class="note-icon">
+📄
+</div>
+
+<div class="note-info">
+
+<h3>{{ note.title }}</h3>
+
+<p>
+<strong>Department:</strong> {{ note.department }}
+</p>
+
+<p>
+<strong>Subject:</strong> {{ note.subject }}
+</p>
+
+</div>
+
+<div class="download">
+
+<a href="/{{ note.file_link }}" download class="download-btn">
+⬇ Download
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

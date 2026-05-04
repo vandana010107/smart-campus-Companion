@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>SOS Alerts</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+.alert-container{
+padding:30px;
+}
+
+.alert-card{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:white;
+border-left:6px solid red;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+animation:flash 1.5s infinite;
+}
+
+@keyframes flash{
+0%{border-left-color:red;}
+50%{border-left-color:#ff9999;}
+100%{border-left-color:red;}
+}
+
+.alert-info{
+flex:1;
+}
+
+.alert-info h3{
+margin:0;
+color:#e53935;
+font-size:22px;
+}
+
+.alert-info p{
+margin:5px 0;
+font-size:14px;
+}
+
+.alert-actions a{
+background:#1976d2;
+color:white;
+padding:10px 15px;
+border-radius:6px;
+text-decoration:none;
+font-size:14px;
+}
+
+.alert-actions a:hover{
+background:#0d47a1;
+}
+
+.sos-icon{
+font-size:40px;
+color:red;
+margin-right:20px;
+}
+
+.no-alert{
+text-align:center;
+font-size:18px;
+margin-top:40px;
+color:#777;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2 class="logo">Admin Panel</h2>
+
+<ul class="menu">
+
+<li>
+<a href="{{ url_for('admin_dashboard') }}">
+<i class="fa fa-chart-line"></i> Dashboard
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('manage_events') }}">
+<i class="fa fa-calendar"></i> Manage Events
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('manage_announcements') }}">
+<i class="fa fa-bullhorn"></i> Announcements
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('add_note') }}">
+<i class="fa fa-upload"></i> Upload Notes
+</a>
+</li>
+
+<li class="active">
+<a href="{{ url_for('view_sos') }}">
+<i class="fa fa-triangle-exclamation"></i> SOS Alerts
+</a>
+</li>
+
+</ul>
+
+<!-- LOGOUT BUTTON -->
+
+<div class="sidebar-bottom">
+
+<a href="{{ url_for('logout') }}" class="logout-btn">
+<i class="fa fa-sign-out-alt"></i> Logout
+</a>
+
+</div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+<div class="topbar">
+<h2>🚨 Emergency SOS Alerts</h2>
+</div>
+
+<div class="alert-container">
+
+{% for alert in alerts %}
+
+<div class="alert-card">
+
+<div class="sos-icon">
+<i class="fa fa-triangle-exclamation"></i>
+</div>
+
+<div class="alert-info">
+
+<h3>{{ alert.full_name }}</h3>
+
+<p><strong>Username:</strong> {{ alert.username }}</p>
+<p><strong>Roll Number:</strong> {{ alert.roll_number }}</p>
+<p><strong>Department:</strong> {{ alert.department }}</p>
+<p><strong>Phone:</strong> {{ alert.phone }}</p>
+<p><strong>Time:</strong> {{ alert.timestamp }}</p>
+
+<p>
+<strong>Location:</strong>
+{{ alert.latitude }}, {{ alert.longitude }}
+</p>
+
+</div>
+
+<div class="alert-actions">
+
+<a href="https://www.google.com/maps?q={{ alert.latitude }},{{ alert.longitude }}"
+target="_blank">
+
+📍 View Map
+
+</a>
+
+</div>
+
+</div>
+
+{% else %}
+
+<p class="no-alert">No SOS alerts yet.</p>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* auto refresh page every 3 seconds */
+setTimeout(function(){
+location.reload();
+},3000);
+
+</script>
+
+</body>
+</html>

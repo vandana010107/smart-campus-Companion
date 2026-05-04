@@ -1,0 +1,49 @@
+<a href="{{ url_for('manage_announcements') }}">
+    Announcements
+</a>
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<div class="container mt-4">
+
+    <h2>Edit Announcement</h2>
+
+    <form method="POST" class="mt-4">
+
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" name="title"
+                   value="{{ announcement.title }}"
+                   class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Content</label>
+            <textarea name="message"
+                      class="form-control"
+                      rows="4"
+                      required>{{ announcement.message }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Date</label>
+            <input type="date"
+                   name="date"
+                   value="{{ announcement.date }}"
+                   class="form-control"
+                   required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Update
+        </button>
+
+        <a href="{{ url_for('manage_announcements') }}"
+           class="btn btn-secondary">
+           Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

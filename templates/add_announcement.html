@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Post Announcement</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2 class="logo">Admin Panel</h2>
+
+<ul class="menu">
+
+<li>
+<a href="{{ url_for('admin_dashboard') }}">
+<i class="fa fa-chart-line"></i> Dashboard
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('manage_events') }}">
+<i class="fa fa-calendar"></i> Manage Events
+</a>
+</li>
+
+<li class="active">
+<a href="{{ url_for('manage_announcements') }}">
+<i class="fa fa-bullhorn"></i> Announcements
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('add_note') }}">
+<i class="fa fa-upload"></i> Upload Notes
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('view_sos') }}">
+<i class="fa fa-triangle-exclamation"></i> SOS Alerts
+</a>
+</li>
+
+</ul>
+
+<!-- LOGOUT BUTTON -->
+
+<div class="sidebar-bottom">
+
+<a href="{{ url_for('logout') }}" class="logout-btn">
+<i class="fa fa-sign-out-alt"></i> Logout
+</a>
+
+</div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+<div class="topbar">
+
+<div>
+<h2>Post New Announcement</h2>
+<p>Add a new important notice</p>
+</div>
+
+</div>
+
+<div class="form-container">
+
+<form method="POST">
+
+<label>Announcement Title *</label> <input type="text" name="title" required>
+
+<label>Content *</label>
+
+<textarea name="message" rows="5" required></textarea>
+
+<label>Date *</label> <input type="date" name="date" required>
+
+<div style="margin-top:20px">
+
+<button type="submit" class="btn red">
++ Post Announcement
+</button>
+
+<a href="{{ url_for('manage_announcements') }}" class="btn">
+Cancel
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

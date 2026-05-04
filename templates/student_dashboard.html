@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Smart Campus - Student Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* QUICK ACCESS BOX STYLE */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:20px;
+margin-bottom:30px;
+}
+
+.quick-card{
+background:white;
+padding:30px;
+border-radius:12px;
+text-align:center;
+text-decoration:none;
+color:#333;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.quick-card i{
+font-size:30px;
+margin-bottom:10px;
+color:#3b82f6;
+}
+
+.quick-card p{
+font-weight:bold;
+}
+
+.quick-card:hover{
+transform:translateY(-5px);
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2 class="logo">Smart Campus</h2>
+
+<ul>
+
+<li class="active">
+<a href="{{ url_for('student_dashboard') }}">
+<i class="fa fa-home"></i> Dashboard
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('campus_map') }}">
+<i class="fa fa-map"></i> Campus Map
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('student_notes') }}">
+<i class="fa fa-book"></i> Notes Hub
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('student_events') }}">
+<i class="fa fa-calendar"></i> Events
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('sos_page') }}">
+<i class="fa fa-triangle-exclamation"></i> Emergency SOS
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('profile') }}">
+<i class="fa fa-user"></i> Profile
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('notifications') }}">
+<i class="fa fa-bell"></i> Notifications
+</a>
+</li>
+<li>
+<a href="{{ url_for('ai_chatbot') }}">
+<i class="fa fa-robot"></i> AI Assistant
+</a>
+</li>
+<li>
+<a href="{{ url_for('logout') }}">
+<i class="fa fa-right-from-bracket"></i> Logout
+</a>
+</li>
+
+
+</ul>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+<div class="topbar">
+
+<h2>Student Dashboard</h2>
+
+<div class="user">
+<span>{{ session['username'] }}</span>
+</div>
+
+</div>
+
+<!-- QUICK ACCESS -->
+
+<h3>Quick Access</h3>
+
+<div class="grid">
+
+<a href="{{ url_for('campus_map') }}" class="quick-card">
+<i class="fa fa-map"></i>
+<p>Campus Map</p>
+</a>
+
+<a href="{{ url_for('student_notes') }}" class="quick-card">
+<i class="fa fa-book"></i>
+<p>Notes Hub</p>
+</a>
+
+<a href="{{ url_for('student_events') }}" class="quick-card">
+<i class="fa fa-calendar"></i>
+<p>Events</p>
+</a>
+
+<a href="{{ url_for('sos_page') }}" class="quick-card">
+<i class="fa fa-triangle-exclamation"></i>
+<p>Emergency</p>
+</a>
+
+<a href="{{ url_for('profile') }}" class="quick-card">
+<i class="fa fa-user"></i>
+<p>Profile</p>
+</a>
+
+</div>
+
+<!-- ANNOUNCEMENTS -->
+
+<h3>Latest Announcements</h3>
+
+{% for a in announcements %}
+
+<div class="card">
+
+<h4>{{ a.title }}</h4>
+
+<p>{{ a.message }}</p>
+
+<small>{{ a.date }}</small>
+
+</div>
+
+{% endfor %}
+
+<!-- EVENTS -->
+
+<h3>Upcoming Events</h3>
+
+<div class="grid">
+
+{% for event in events %}
+
+<div class="event-card">
+
+<h4>{{ event.title }}</h4>
+
+<p>{{ event.description }}</p>
+
+<p><b>Date:</b> {{ event.date }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- NOTES -->
+
+<h3>Study Notes</h3>
+
+<div class="grid">
+
+{% for note in notes %}
+
+<div class="note-card">
+
+<h4>{{ note.title }}</h4>
+
+<p>{{ note.department }} • {{ note.subject }}</p>
+
+<a href="/{{ note.file_link }}" target="_blank">
+Download
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

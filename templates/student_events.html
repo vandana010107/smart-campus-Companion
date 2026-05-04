@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Events & Announcements</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/student.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<h2 class="logo">Smart Campus</h2>
+
+<ul>
+
+<li>
+<a href="{{ url_for('student_dashboard') }}">
+<i class="fa fa-home"></i> Dashboard
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('campus_map') }}">
+<i class="fa fa-map"></i> Campus Map
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('student_notes') }}">
+<i class="fa fa-book"></i> Notes Hub
+</a>
+</li>
+
+<li class="active">
+<a href="{{ url_for('student_events') }}">
+<i class="fa fa-calendar"></i> Events
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('sos_page') }}">
+<i class="fa fa-triangle-exclamation"></i> Emergency SOS
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('profile') }}">
+<i class="fa fa-user"></i> Profile
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('notifications') }}">
+<i class="fa fa-bell"></i> Notifications
+</a>
+</li>
+<li>
+<a href="{{ url_for('ai_chatbot') }}">
+<i class="fa fa-robot"></i> AI Assistant
+</a>
+</li>
+<li>
+<a href="{{ url_for('logout') }}">
+<i class="fa fa-right-from-bracket"></i> Logout
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<h1>Events & Announcements</h1>
+
+<h2>Important Announcements</h2>
+
+{% for a in announcements %}
+
+<div class="announcement-card">
+
+<h3>{{ a.title }}</h3>
+
+<p>{{ a.message }}</p>
+
+<span class="priority">{{ a.priority }}</span>
+
+<small>{{ a.date }}</small>
+
+</div>
+
+{% endfor %}
+
+<h2>Upcoming Events</h2>
+
+<div class="grid">
+
+{% for e in events %}
+
+<div class="event-card">
+
+<span class="badge">{{ e.category }}</span>
+
+<h3>{{ e.title }}</h3>
+
+<p>{{ e.description }}</p>
+
+<p><b>Date:</b> {{ e.date }}</p>
+<p><b>Time:</b> {{ e.time }}</p>
+<p><b>Venue:</b> {{ e.venue }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

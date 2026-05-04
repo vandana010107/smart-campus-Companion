@@ -1,0 +1,136 @@
+/* ==============================
+   Student Dashboard CSS
+   ============================== */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* Layout */
+.container {
+    width: 80%;
+    margin: 20px auto;
+}
+
+/* Cards */
+.card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Normal Buttons */
+.btn {
+    background-color: #3498db;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+}
+
+/* SOS Button */
+.sos-btn {
+    background-color: #d32f2f;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.sos-btn:hover {
+    background-color: #b71c1c;
+}
+
+/* Links */
+a {
+    text-decoration: none;
+    color: #3498db;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+    }
+}
+.sidebar{
+height:100vh;
+display:flex;
+flex-direction:column;
+}
+
+.menu{
+flex-grow:1;
+list-style:none;
+padding:0;
+}
+
+.sidebar-bottom{
+padding:20px;
+}
+
+.logout-btn{
+display:block;
+background:#e74c3c;
+color:white;
+padding:12px;
+text-align:center;
+border-radius:6px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.logout-btn:hover{
+background:#c0392b;
+}
+.sidebar{
+height:100vh;
+display:flex;
+flex-direction:column;
+}
+
+.menu{
+flex-grow:1;
+list-style:none;
+padding:0;
+}
+
+.sidebar-bottom{
+padding:20px;
+}
+
+.logout-btn{
+display:block;
+background:#e74c3c;
+color:white;
+padding:12px;
+text-align:center;
+border-radius:6px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.logout-btn:hover{
+background:#c0392b;
+}

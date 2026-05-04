@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<h2 class="logo">Admin Panel</h2>
+
+<ul class="menu">
+
+<li class="active">
+<a href="{{ url_for('admin_dashboard') }}">
+<i class="fa fa-chart-line"></i> Dashboard
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('manage_events') }}">
+<i class="fa fa-calendar"></i> Manage Events
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('manage_announcements') }}">
+<i class="fa fa-bullhorn"></i> Announcements
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('add_note') }}">
+<i class="fa fa-upload"></i> Upload Notes
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('view_sos') }}">
+<i class="fa fa-triangle-exclamation"></i> SOS Alerts
+</a>
+</li>
+
+</ul>
+
+<!-- LOGOUT AT BOTTOM -->
+
+<div class="sidebar-bottom">
+
+<a href="{{ url_for('logout') }}" class="logout-btn">
+<i class="fa fa-sign-out-alt"></i> Logout
+</a>
+
+</div>
+
+</div>
+
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- HEADER -->
+<div class="topbar">
+
+<div>
+<h2>Dashboard Overview</h2>
+<p>Welcome back! Here's what's happening with your campus.</p>
+</div>
+
+<div class="user">
+<span>{{ session['username'] }}</span>
+</div>
+
+</div>
+
+
+<!-- STATS CARDS -->
+<div class="cards">
+
+<div class="card">
+<i class="fa fa-users"></i>
+<h4>Total Students</h4>
+<p>{{ student_count }}</p>
+</div>
+
+<div class="card purple">
+<i class="fa fa-calendar"></i>
+<h4>Active Events</h4>
+<p>{{ event_count }}</p>
+</div>
+
+<div class="card orange">
+<i class="fa fa-bullhorn"></i>
+<h4>Announcements</h4>
+<p>{{ announcement_count }}</p>
+</div>
+
+<div class="card green">
+<i class="fa fa-book"></i>
+<h4>Study Materials</h4>
+<p>{{ notes_count }}</p>
+</div>
+
+</div>
+
+
+<!-- LOWER PANELS -->
+<div class="dashboard-grid">
+
+<div class="activity">
+
+<h3>Recent Activity</h3>
+
+<ul>
+
+{% for e in recent_events %}
+
+<li>
+<span class="dot blue"></span>
+<strong>New event created</strong><br>
+{{ e.title }}
+</li>
+
+{% endfor %}
+
+{% for a in upcoming_events[:1] %}
+
+<li>
+<span class="dot red"></span>
+<strong>Announcement posted</strong><br>
+{{ a.title }}
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+
+
+<div class="upcoming">
+
+<h3>Upcoming Events</h3>
+
+{% for e in upcoming_events %}
+
+<div class="event-box">
+<h4>{{ e.title }}</h4>
+<p>{{ e.date }}</p>
+<span class="badge">Registered</span>
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

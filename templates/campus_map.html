@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Campus Map - Smart Campus</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* LOCATION GRID */
+
+.location-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:20px;
+margin-top:25px;
+}
+
+/* LOCATION BOX */
+
+.location-card{
+background:#ffffff;
+padding:18px;
+text-align:center;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+cursor:pointer;
+transition:0.3s;
+font-weight:600;
+}
+
+.location-card i{
+font-size:22px;
+color:#0077ff;
+margin-bottom:8px;
+display:block;
+}
+
+.location-card:hover{
+background:#0077ff;
+color:white;
+transform:translateY(-4px);
+}
+
+.location-card:hover i{
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2 class="logo">Smart Campus</h2>
+
+<ul>
+
+<li>
+<a href="{{ url_for('student_dashboard') }}">
+<i class="fa fa-home"></i> Dashboard
+</a>
+</li>
+
+<li class="active">
+<a href="{{ url_for('campus_map') }}">
+<i class="fa fa-map"></i> Campus Map
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('student_notes') }}">
+<i class="fa fa-book"></i> Notes Hub
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('student_events') }}">
+<i class="fa fa-calendar"></i> Events
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('sos_page') }}">
+<i class="fa fa-triangle-exclamation"></i> Emergency SOS
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('profile') }}">
+<i class="fa fa-user"></i> Profile
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('notifications') }}">
+<i class="fa fa-bell"></i> Notifications
+</a>
+</li>
+<li>
+<a href="{{ url_for('ai_chatbot') }}">
+<i class="fa fa-robot"></i> AI Assistant
+</a>
+</li>
+<li>
+<a href="{{ url_for('logout') }}">
+<i class="fa fa-right-from-bracket"></i> Logout
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+<div class="topbar">
+<h2>Campus Map & Navigation</h2>
+</div>
+
+<!-- GOOGLE MAP -->
+
+<div style="margin-top:20px;">
+
+<iframe
+id="campusMap"
+src="https://www.google.com/maps?q=SRM+Institute+of+Science+and+Technology+Ramapuram+Chennai&output=embed"
+width="100%"
+height="500"
+style="border:0;border-radius:10px;">
+</iframe>
+
+</div>
+
+<!-- LOCATION OPTIONS -->
+
+<h3 style="margin-top:30px;">Quick Campus Locations</h3>
+
+<div class="location-grid">
+
+<div class="location-card" onclick="showLocation('SRM Ramapuram Main Gate')">
+<i class="fa fa-door-open"></i>
+Main Gate
+</div>
+
+<div class="location-card" onclick="showLocation('SRM Ramapuram Canteen')">
+<i class="fa fa-burger"></i>
+Canteen
+</div>
+
+<div class="location-card" onclick="showLocation('SRM Ramapuram Library')">
+<i class="fa fa-book"></i>
+Library
+</div>
+
+<div class="location-card" onclick="showLocation('SRM Ramapuram Auditorium')">
+<i class="fa fa-microphone"></i>
+Auditorium
+</div>
+
+<div class="location-card" onclick="showLocation('SRM Ramapuram Parking')">
+<i class="fa fa-square-parking"></i>
+Parking
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MAP LOCATION SCRIPT -->
+
+<script>
+
+function showLocation(place){
+
+document.getElementById("campusMap").src =
+"https://www.google.com/maps?q=" + place + "&output=embed";
+
+}
+
+</script>
+
+</body>
+</html>

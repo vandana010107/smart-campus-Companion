@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Notifications</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/student.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+.notification-card{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-bottom:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.unread{
+border-left:4px solid #3b82f6;
+}
+
+.dot{
+width:8px;
+height:8px;
+background:#3b82f6;
+border-radius:50%;
+}
+
+.actions a{
+margin-left:10px;
+text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2 class="logo">Smart Campus</h2>
+
+<ul>
+
+<li>
+<a href="{{ url_for('student_dashboard') }}">
+<i class="fa fa-home"></i> Dashboard
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('campus_map') }}">
+<i class="fa fa-map"></i> Campus Map
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('student_notes') }}">
+<i class="fa fa-book"></i> Notes Hub
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('student_events') }}">
+<i class="fa fa-calendar"></i> Events
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('sos_page') }}">
+<i class="fa fa-triangle-exclamation"></i> Emergency SOS
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('profile') }}">
+<i class="fa fa-user"></i> Profile
+</a>
+</li>
+
+<li class="active">
+<a href="{{ url_for('notifications') }}">
+<i class="fa fa-bell"></i> Notifications
+</a>
+</li>
+<li>
+<a href="{{ url_for('ai_chatbot') }}">
+<i class="fa fa-robot"></i> AI Assistant
+</a>
+</li>
+<li>
+<a href="{{ url_for('logout') }}">
+<i class="fa fa-right-from-bracket"></i> Logout
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<h1>🔔 Notifications</h1>
+
+<a href="/mark_all_read">✔ Mark all as read</a>
+
+<br><br>
+
+{% for n in notifications %}
+
+<div class="notification-card {% if n.is_read == 0 %}unread{% endif %}">
+
+<div>
+
+<h3>{{ n.title }}</h3>
+
+<p>{{ n.message }}</p>
+
+<small>{{ n.created_at }}</small>
+
+</div>
+
+<div class="actions">
+
+{% if n.is_read == 0 %} <a href="/mark_read/{{ n.id }}">✔ Mark as read</a>
+{% endif %}
+
+<a href="/delete_notification/{{ n.id }}">🗑</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>

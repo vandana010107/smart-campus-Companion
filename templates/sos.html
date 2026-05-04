@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Emergency SOS</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+.sos-container{
+text-align:center;
+padding:40px;
+background:#ffe5e5;
+border-radius:10px;
+margin-bottom:30px;
+}
+
+.sos-button{
+width:200px;
+height:200px;
+background:red;
+border-radius:50%;
+color:white;
+font-size:30px;
+font-weight:bold;
+border:none;
+cursor:pointer;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.sos-button:hover{
+transform:scale(1.05);
+}
+
+.contacts{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.contact-card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2 class="logo">Smart Campus</h2>
+
+<ul>
+
+<li>
+<a href="{{ url_for('student_dashboard') }}">
+<i class="fa fa-home"></i> Dashboard
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('campus_map') }}">
+<i class="fa fa-map"></i> Campus Map
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('student_notes') }}">
+<i class="fa fa-book"></i> Notes Hub
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('student_events') }}">
+<i class="fa fa-calendar"></i> Events
+</a>
+</li>
+
+<li class="active">
+<a href="{{ url_for('sos_page') }}">
+<i class="fa fa-triangle-exclamation"></i> Emergency SOS
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('profile') }}">
+<i class="fa fa-user"></i> Profile
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('notifications') }}">
+<i class="fa fa-bell"></i> Notifications
+</a>
+</li>
+<li>
+<a href="{{ url_for('ai_chatbot') }}">
+<i class="fa fa-robot"></i> AI Assistant
+</a>
+</li>
+<li>
+<a href="{{ url_for('logout') }}">
+<i class="fa fa-right-from-bracket"></i> Logout
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<h1>Emergency Services</h1>
+
+<p>Quick access to emergency contacts and instant alert system</p>
+
+<div class="sos-container">
+
+<h2>Emergency SOS Alert</h2>
+
+<p>
+Press the button below in case of emergency.
+This will notify campus security with your location.
+</p>
+
+<button class="sos-button" onclick="sendSOS()">
+SOS
+</button>
+
+<p id="status"></p>
+
+</div>
+
+<h2>Emergency Contact Numbers</h2>
+
+<div class="contacts">
+
+<div class="contact-card">
+<h3>Campus Security</h3>
+<p>+91 911000000</p>
+</div>
+
+<div class="contact-card">
+<h3>Medical Emergency</h3>
+<p>+91 911111111</p>
+</div>
+
+<div class="contact-card">
+<h3>Campus Police</h3>
+<p>+91 911222222</p>
+</div>
+
+<div class="contact-card">
+<h3>Student Helpline</h3>
+<p>+91 911333333</p>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+function sendSOS(){
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+let latitude = position.coords.latitude
+let longitude = position.coords.longitude
+
+fetch("/send_sos",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/x-www-form-urlencoded"
+},
+
+body:`latitude=${latitude}&longitude=${longitude}`
+
+})
+
+.then(response=>response.text())
+
+.then(data=>{
+
+document.getElementById("status").innerHTML =
+"🚨 SOS Alert Sent Successfully!"
+
+})
+
+})
+
+}else{
+
+alert("Geolocation not supported")
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Smart Campus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+
+<div class="login-container">
+    
+    <div class="login-card">
+        
+        <div class="icon-circle">
+            🔐
+        </div>
+
+        <h2>Smart Campus Login</h2>
+        <p class="subtitle">Sign in to access your dashboard</p>
+
+        <form method="POST">
+            
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter username" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter password" required>
+            </div>
+
+            <button type="submit" class="login-btn">Sign In</button>
+
+        </form>
+
+        <div class="demo-info">
+            <p><strong>Demo Credentials:</strong></p>
+            <p>Student → username: student | password: 1234</p>
+            <p>Admin → username: admin | password: admin123</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

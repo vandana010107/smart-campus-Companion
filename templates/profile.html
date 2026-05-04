@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Student Profile</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/student.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+.top-actions{
+display:flex;
+justify-content:flex-end;
+gap:10px;
+margin-bottom:20px;
+}
+
+.btn{
+padding:10px 18px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.save-btn{
+background:#27ae60;
+color:white;
+}
+
+.cancel-btn{
+background:#ccc;
+}
+
+.edit-btn{
+background:#8e44ad;
+color:white;
+}
+
+.profile-card{
+background:linear-gradient(90deg,#8e44ad,#3498db);
+color:white;
+padding:30px;
+border-radius:12px;
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.avatar{
+font-size:60px;
+background:white;
+color:#8e44ad;
+padding:20px;
+border-radius:50%;
+}
+
+.info-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-top:20px;
+}
+
+.info-box{
+background:white;
+padding:15px;
+border-radius:8px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+input{
+width:100%;
+padding:8px;
+}
+
+</style>
+
+<script>
+
+function enableEdit(){
+
+document.getElementById("view-mode").style.display="none";
+document.getElementById("edit-mode").style.display="block";
+
+}
+
+function cancelEdit(){
+
+document.getElementById("view-mode").style.display="block";
+document.getElementById("edit-mode").style.display="none";
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2 class="logo">Smart Campus</h2>
+
+<ul>
+
+<li>
+<a href="{{ url_for('student_dashboard') }}">
+<i class="fa fa-home"></i> Dashboard
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('campus_map') }}">
+<i class="fa fa-map"></i> Campus Map
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('student_notes') }}">
+<i class="fa fa-book"></i> Notes Hub
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('student_events') }}">
+<i class="fa fa-calendar"></i> Events
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('sos_page') }}">
+<i class="fa fa-triangle-exclamation"></i> Emergency SOS
+</a>
+</li>
+
+<li class="active">
+<a href="{{ url_for('profile') }}">
+<i class="fa fa-user"></i> Profile
+</a>
+</li>
+
+<li>
+<a href="{{ url_for('notifications') }}">
+<i class="fa fa-bell"></i> Notifications
+</a>
+</li>
+<li>
+<a href="{{ url_for('ai_chatbot') }}">
+<i class="fa fa-robot"></i> AI Assistant
+</a>
+</li>
+<li>
+<a href="{{ url_for('logout') }}">
+<i class="fa fa-right-from-bracket"></i> Logout
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<h1>Student Profile</h1>
+
+<div class="top-actions">
+
+<button class="btn edit-btn" onclick="enableEdit()">
+<i class="fa fa-pen"></i> Edit
+</button>
+
+</div>
+
+<form method="POST">
+
+<div class="profile-card">
+
+<div class="avatar">
+<i class="fa fa-user"></i>
+</div>
+
+<div>
+
+<h2>{{ user.full_name }}</h2>
+
+<p>{{ user.department }}</p>
+
+<p>{{ user.year }}</p>
+
+</div>
+
+</div>
+
+<h2 style="margin-top:30px;">Personal Information</h2>
+
+<!-- VIEW MODE -->
+
+<div id="view-mode">
+
+<div class="info-grid">
+
+<div class="info-box">
+<strong>Full Name</strong>
+<p>{{ user.full_name }}</p>
+</div>
+
+<div class="info-box">
+<strong>Email</strong>
+<p>{{ user.email }}</p>
+</div>
+
+<div class="info-box">
+<strong>Phone Number</strong>
+<p>{{ user.phone }}</p>
+</div>
+
+<div class="info-box">
+<strong>Roll Number</strong>
+<p>{{ user.roll_number }}</p>
+</div>
+
+<div class="info-box">
+<strong>Department</strong>
+<p>{{ user.department }}</p>
+</div>
+
+<div class="info-box">
+<strong>Year</strong>
+<p>{{ user.year }}</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- EDIT MODE -->
+
+<div id="edit-mode" style="display:none">
+
+<div class="info-grid">
+
+<div class="info-box">
+<strong>Full Name</strong>
+<input name="full_name" value="{{ user.full_name }}">
+</div>
+
+<div class="info-box">
+<strong>Email</strong>
+<input name="email" value="{{ user.email }}">
+</div>
+
+<div class="info-box">
+<strong>Phone</strong>
+<input name="phone" value="{{ user.phone }}">
+</div>
+
+<div class="info-box">
+<strong>Roll Number</strong>
+<input name="roll_number" value="{{ user.roll_number }}">
+</div>
+
+<div class="info-box">
+<strong>Department</strong>
+<input name="department" value="{{ user.department }}">
+</div>
+
+<div class="info-box">
+<strong>Year</strong>
+<input name="year" value="{{ user.year }}">
+</div>
+
+</div>
+
+<div style="margin-top:20px">
+
+<button class="btn save-btn">
+<i class="fa fa-save"></i> Save
+</button>
+
+<button type="button" class="btn cancel-btn" onclick="cancelEdit()">
+Cancel
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>
